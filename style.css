@@ -1,0 +1,148 @@
+/* Import a digital clock font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #ffffff;
+    /* A deep, rich background gradient */
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+}
+
+/* Glassmorphism Container */
+.stopwatch-container {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 350px;
+}
+
+/* The New Circular Display */
+#display {
+    /* 1. Make it a perfect circle */
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    
+    /* 2. Center the text inside the circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 30px auto; /* Centers the circle horizontally */
+    
+    /* 3. The Glass & Glow Effect */
+    background: rgba(0, 0, 0, 0.2);
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        inset 0 0 20px rgba(0, 0, 0, 0.5), /* Inner shadow for depth */
+        0 0 30px rgba(59, 130, 246, 0.2);  /* Outer blue glow */
+    
+    /* 4. The Text Styling (Kept from your previous design) */
+    font-size: 3.2rem;
+    font-weight: bold;
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 2px;
+    background-image: linear-gradient(to right, #a855f7, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+}
+
+/* Updated Control Panel to fit circular icons */
+.buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* Make the buttons perfectly round to match the display */
+button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Makes buttons circular */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* Ensure the Google icons scale correctly inside the round buttons */
+button .material-symbols-outlined {
+    font-size: 28px; 
+}
+
+/* Specific Glowing Hover States for each action */
+#startBtn:hover { background: #22c55e; color: #000; box-shadow: 0 0 15px rgba(34, 197, 94, 0.6); border-color: #22c55e; }
+#pauseBtn:hover { background: #eab308; color: #000; box-shadow: 0 0 15px rgba(234, 179, 8, 0.6); border-color: #eab308; }
+#lapBtn:hover { background: #3b82f6; color: #000; box-shadow: 0 0 15px rgba(59, 130, 246, 0.6); border-color: #3b82f6; }
+#resetBtn:hover { background: #ef4444; color: #000; box-shadow: 0 0 15px rgba(239, 68, 68, 0.6); border-color: #ef4444; }
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* Refined Laps Board */
+#lapList {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    
+    /* Modern Custom Scrollbar for Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Custom Scrollbar for Chrome/Safari/Edge */
+#lapList::-webkit-scrollbar { width: 6px; }
+#lapList::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+
+#lapList li {
+    background: rgba(0, 0, 0, 0.25);
+    margin: 8px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+#lapList li:hover {
+    background: rgba(0, 0, 0, 0.4);
+    border-left: 3px solid #3b82f6; /* A subtle blue highlight on the left when hovering over a lap */
+}
+
+/* Styling the specific pieces of data inside the lap item */
+#lapList li span:nth-child(1) { color: #94a3b8; font-size: 0.9rem; } /* Lap Number (Subtle grey) */
+#lapList li span:nth-child(2) { color: #a855f7; font-weight: bold; } /* Split Time (Bright Purple) */
+#lapList li span:nth-child(3) { color: #f8fafc; } /* Total Time (White) */
+h1 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.6rem;
+    color: #94a3b8; /* A subtle cool grey so it doesn't overpower the main timer */
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}

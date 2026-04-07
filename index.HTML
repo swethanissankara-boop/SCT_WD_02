@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Stopwatch</title>    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="stopwatch-container">
+        <h1>Interactive Stopwatch</h1>
+        <div id="display">00:00:00</div>
+
+        <div class="buttons">
+    <button id="startBtn" title="Start">
+        <span class="material-symbols-outlined">play_arrow</span>
+    </button>
+    <button id="pauseBtn" title="Pause">
+        <span class="material-symbols-outlined">pause</span>
+    </button>
+    <button id="lapBtn" title="Lap">
+        <span class="material-symbols-outlined">flag</span>
+    </button>
+    <button id="resetBtn" title="Reset">
+        <span class="material-symbols-outlined">restart_alt</span>
+    </button>
+</div>
+
+        <ul id="lapList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html
